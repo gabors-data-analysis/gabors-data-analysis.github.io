@@ -317,25 +317,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../friendly-agentic-ai-intro/assignment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Assignment</span></a>
+ <span class="menu-text">Part 4: Assignments</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../friendly-agentic-ai-intro/after-the-course.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Part 4: After the Course</span></a>
+ <span class="menu-text">Part 5: After the Course</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../friendly-agentic-ai-intro/go-further.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Part 5: Go Further</span></a>
+ <span class="menu-text">Part 6: Go Further</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../friendly-agentic-ai-intro/ai-in-science.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Part 6: AI in Science</span></a>
+ <span class="menu-text">Part 7: AI in Science</span></a>
   </div>
 </li>
       </ul>
@@ -695,7 +695,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="why-keep-a-decision-log">Why keep a decision log?</h3>
 <p>An agent doesn’t stop to ask about every choice. If it did, we couldn’t work with it. So it decides, quietly, and moves on: which rows to keep, how to merge two tables, what to do with missing values, which estimator options to use, what goes into the main chart. Reading the code finds some of these choices, slowly. A decision log puts all of them in one file.</p>
 <p>The file is called <code>DECISIONS.md</code> and sits in the project folder. Every analytical choice gets an entry: what the decision point was, what alternatives there were, how it was decided, and why. It is good practice to log a choice when a reasonable analyst could have chosen differently and the choice could change the results or how we read them. Mechanical steps with no real alternative don’t need an entry.</p>
-<p>If you followed the <a href="../friendly-agentic-ai-intro/first-steps.html#step-2-1">friendly introduction</a>, you already have the <code>decision-log</code> skill, which keeps this file in the format of the examples below.</p>
+<p>If you followed the <a href="../friendly-agentic-ai-intro/first-steps.html#task-1">friendly introduction</a>, you already have the <code>decision-log</code> skill, which keeps this file in the format of the examples below.</p>
 </section>
 <section id="what-goes-into-an-entry" class="level3">
 <h3 class="anchored" data-anchor-id="what-goes-into-an-entry">What goes into an entry?</h3>
@@ -761,7 +761,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="how-do-i-make-the-agent-keep-it">How do I make the agent keep it?</h3>
 <p>Add one line to <code>AGENTS.md</code>, the file of standing instructions the agent reads at the start of every session:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>- Any choice I did not specify goes into DECISIONS.md, marked needs-review.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The starter <code>AGENTS.md</code> of the friendly introduction already points to the <code>decision-log</code> skill. For more lines worth adding, see <a href="../friendly-agentic-ai-intro/after-the-course.html#step-4-2">Step 4.2 of the friendly introduction</a></p>
+<p>The starter <code>AGENTS.md</code> of the friendly introduction already points to the <code>decision-log</code> skill. For more lines worth adding, see <a href="../friendly-agentic-ai-intro/after-the-course.html#step-5-2">Step 5.2 of the friendly introduction</a></p>
 <p>Then review the log at natural break points, say after cleaning and after the first estimates. Ask: <em>“List the needs-review and default decisions in DECISIONS.md, starting with those that most results depend on.”</em> Go through them one by one, and change the status to <code>decided</code> when you agree.</p>
 </section>
 </section>
@@ -769,7 +769,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="part-2-reviewing-agent-work-before-trusting-outputs">Part 2: Reviewing agent work before trusting outputs</h2>
 <section id="why-read-the-log-before-the-results" class="level3">
 <h3 class="anchored" data-anchor-id="why-read-the-log-before-the-results">Why read the log before the results?</h3>
-<p>Once you have seen a nice coefficient, you judge every choice by whether it keeps the coefficient nice. That’s human. So read <code>DECISIONS.md</code> first, while you don’t know yet which choice helps. You did exactly this in <a href="../friendly-agentic-ai-intro/first-steps.html#step-2-6">Step 2.6</a> of the friendly introduction.</p>
+<p>Once you have seen a nice coefficient, you judge every choice by whether it keeps the coefficient nice. That’s human. So read <code>DECISIONS.md</code> first, while you don’t know yet which choice helps. You did exactly this in <a href="../friendly-agentic-ai-intro/assignment.html#assignment-2">Assignment 2</a> of the friendly introduction.</p>
 </section>
 <section id="what-checks-should-be-in-the-code" class="level3">
 <h3 class="anchored" data-anchor-id="what-checks-should-be-in-the-code">What checks should be in the code?</h3>
@@ -791,7 +791,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="should-another-agent-review-the-work" class="level3">
 <h3 class="anchored" data-anchor-id="should-another-agent-review-the-work">Should another agent review the work?</h3>
-<p>Yes, for anything that matters. The session that did the work remembers its own reasoning and tends to defend it. A fresh session doesn’t. Use the review prompt in <a href="../friendly-agentic-ai-intro/after-the-course.html#step-4-6">Step 4.6 of the friendly introduction</a>, which reruns everything from scratch. To focus on the choices, add: <em>“For each decision in DECISIONS.md with basis default, say whether a reasonable alternative could change the main result.”</em> A reviewer running on another provider’s model, for example Codex reviewing work done in Claude Code, is less likely to share the same blind spots.</p>
+<p>Yes, for anything that matters. The session that did the work remembers its own reasoning and tends to defend it. A fresh session doesn’t. Use the review prompt in <a href="../friendly-agentic-ai-intro/after-the-course.html#step-5-6">Step 5.6 of the friendly introduction</a>, which reruns everything from scratch. To focus on the choices, add: <em>“For each decision in DECISIONS.md with basis default, say whether a reasonable alternative could change the main result.”</em> A reviewer running on another provider’s model, for example Codex reviewing work done in Claude Code, is less likely to share the same blind spots.</p>
 </section>
 <section id="what-are-the-red-flags" class="level3">
 <h3 class="anchored" data-anchor-id="what-are-the-red-flags">What are the red flags?</h3>
@@ -873,7 +873,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="see-also">See also</h2>
 <ul>
 <li><a href="../friendly-agentic-ai-intro/first-steps.html">Part 2 of the friendly introduction</a>: the decision log and checks in a first project.</li>
-<li><a href="../friendly-agentic-ai-intro/after-the-course.html">Part 4 of the friendly introduction</a>: growing <code>AGENTS.md</code>, and a full project review.</li>
+<li><a href="../friendly-agentic-ai-intro/after-the-course.html">Part 5 of the friendly introduction</a>: growing <code>AGENTS.md</code>, and a full project review.</li>
 <li><a href="../da-knowledge/designing-projects.html">Designing larger projects with AI</a>: plans, <code>AGENTS.md</code>, skills and tests.</li>
 </ul>
 </section>
@@ -1440,7 +1440,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>The file is called <span class="in">`DECISIONS.md`</span> and sits in the project folder. Every analytical choice gets an entry: what the decision point was, what alternatives there were, how it was decided, and why. It is good practice to log a choice when a reasonable analyst could have chosen differently and the choice could change the results or how we read them. Mechanical steps with no real alternative don't need an entry.</span>
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>If you followed the <span class="co">[</span><span class="ot">friendly introduction</span><span class="co">](../friendly-agentic-ai-intro/first-steps.qmd#step-2-1)</span>, you already have the <span class="in">`decision-log`</span> skill, which keeps this file in the format of the examples below.</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>If you followed the <span class="co">[</span><span class="ot">friendly introduction</span><span class="co">](../friendly-agentic-ai-intro/first-steps.qmd#task-1)</span>, you already have the <span class="in">`decision-log`</span> skill, which keeps this file in the format of the examples below.</span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="fu">### What goes into an entry?</span></span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
@@ -1493,7 +1493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a><span class="in">- Any choice I did not specify goes into DECISIONS.md, marked needs-review.</span></span>
 <span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>The starter <span class="in">`AGENTS.md`</span> of the friendly introduction already points to the <span class="in">`decision-log`</span> skill. For more lines worth adding, see <span class="co">[</span><span class="ot">Step 4.2 of the friendly introduction</span><span class="co">](../friendly-agentic-ai-intro/after-the-course.qmd#step-4-2)</span></span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>The starter <span class="in">`AGENTS.md`</span> of the friendly introduction already points to the <span class="in">`decision-log`</span> skill. For more lines worth adding, see <span class="co">[</span><span class="ot">Step 5.2 of the friendly introduction</span><span class="co">](../friendly-agentic-ai-intro/after-the-course.qmd#step-5-2)</span></span>
 <span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>Then review the log at natural break points, say after cleaning and after the first estimates. Ask: *"List the needs-review and default decisions in DECISIONS.md, starting with those that most results depend on."* Go through them one by one, and change the status to <span class="in">`decided`</span> when you agree.</span>
 <span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a></span>
@@ -1501,7 +1501,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why read the log before the results?</span></span>
 <span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>Once you have seen a nice coefficient, you judge every choice by whether it keeps the coefficient nice. That's human. So read <span class="in">`DECISIONS.md`</span> first, while you don't know yet which choice helps. You did exactly this in <span class="co">[</span><span class="ot">Step 2.6</span><span class="co">](../friendly-agentic-ai-intro/first-steps.qmd#step-2-6)</span> of the friendly introduction.</span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>Once you have seen a nice coefficient, you judge every choice by whether it keeps the coefficient nice. That's human. So read <span class="in">`DECISIONS.md`</span> first, while you don't know yet which choice helps. You did exactly this in <span class="co">[</span><span class="ot">Assignment 2</span><span class="co">](../friendly-agentic-ai-intro/assignment.qmd#assignment-2)</span> of the friendly introduction.</span>
 <span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a><span class="fu">### What checks should be in the code?</span></span>
 <span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a></span>
@@ -1531,7 +1531,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a><span class="fu">### Should another agent review the work?</span></span>
 <span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>Yes, for anything that matters. The session that did the work remembers its own reasoning and tends to defend it. A fresh session doesn't. Use the review prompt in <span class="co">[</span><span class="ot">Step 4.6 of the friendly introduction</span><span class="co">](../friendly-agentic-ai-intro/after-the-course.qmd#step-4-6)</span>, which reruns everything from scratch. To focus on the choices, add: *"For each decision in DECISIONS.md with basis default, say whether a reasonable alternative could change the main result."* A reviewer running on another provider's model, for example Codex reviewing work done in Claude Code, is less likely to share the same blind spots.</span>
+<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>Yes, for anything that matters. The session that did the work remembers its own reasoning and tends to defend it. A fresh session doesn't. Use the review prompt in <span class="co">[</span><span class="ot">Step 5.6 of the friendly introduction</span><span class="co">](../friendly-agentic-ai-intro/after-the-course.qmd#step-5-6)</span>, which reruns everything from scratch. To focus on the choices, add: *"For each decision in DECISIONS.md with basis default, say whether a reasonable alternative could change the main result."* A reviewer running on another provider's model, for example Codex reviewing work done in Claude Code, is less likely to share the same blind spots.</span>
 <span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a><span class="fu">### What are the red flags?</span></span>
 <span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a></span>
@@ -1596,7 +1596,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="fu">## See also</span></span>
 <span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Part 2 of the friendly introduction</span><span class="co">](../friendly-agentic-ai-intro/first-steps.qmd)</span>: the decision log and checks in a first project.</span>
-<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Part 4 of the friendly introduction</span><span class="co">](../friendly-agentic-ai-intro/after-the-course.qmd)</span>: growing <span class="in">`AGENTS.md`</span>, and a full project review.</span>
+<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Part 5 of the friendly introduction</span><span class="co">](../friendly-agentic-ai-intro/after-the-course.qmd)</span>: growing <span class="in">`AGENTS.md`</span>, and a full project review.</span>
 <span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Designing larger projects with AI</span><span class="co">](designing-projects.qmd)</span>: plans, <span class="in">`AGENTS.md`</span>, skills and tests.</span>
 <span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a><span class="fu">## Sources</span></span>
