@@ -702,7 +702,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>First Steps</p>
 </div>
 <div class="hero-subtitle">
-<p>How an agent project works and how you stay in charge, then one small project, task by task: from a pile of papers to a reviewed memo</p>
+<p>How an agent project works and how you stay in charge, then one small project, task by task: from a pile of papers to a one-page memo</p>
 </div>
 </div>
 </div>
@@ -838,7 +838,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="visibility" class="level3">
 <h3 class="anchored" data-anchor-id="visibility">See what it did</h3>
-<p>After the agent changes files, a <strong>Changes</strong> card shows the added and removed lines. Click it to see each changed file, as with tracked changes in Word. To see every file read and every command run, switch the <strong>Transcript view</strong> to <strong>Verbose</strong> (<strong>Ctrl+O</strong>). Or simply ask: <em>“List every file you created or changed in this session.”</em></p>
+<p>After the agent edits files, a <strong>Changes</strong> card shows the added and removed lines. Click it to see each changed file, as with tracked changes in Word. Files that the agent makes by running a command, such as a download, may not show up there. So the simplest check is to ask: <em>“List every file you created or changed in this session.”</em> To see every file read and every command run, switch the <strong>Transcript view</strong> to <strong>Verbose</strong> (<strong>Ctrl+O</strong>).</p>
 </section>
 <section id="checks" class="level3">
 <h3 class="anchored" data-anchor-id="checks">Agree the checks before the work</h3>
@@ -1178,7 +1178,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>It worked if</strong> the six papers open as papers in your PDF reader, and <code>SOURCES.md</code> lists them. If you ran the search, check the three new papers yourself: open each DOI (the paper’s permanent ID, such as <code>10.1007/s00148-008-0219-2</code>) by typing <code>https://doi.org/</code> followed by the DOI into your browser, and see that it leads to that paper.</p>
 </div>
 <p>Why the check that each file is really a PDF? When we prepared this pack, two of the downloads “succeeded” but saved a web page instead of a paper: one asked to enable JavaScript, the other said <em>Oh no!</em>. Both files were called <code>.pdf</code>. An agent that doesn’t check would happily summarize them.</p>
-<p>Then <a href="#visibility">see what it did</a>: open the <strong>Changes</strong> card and look at the files it created.</p>
+<p>Then <a href="#visibility">see what it did</a>: ask it to list every file it created, and look in <code>docs/readings/</code> yourself.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Copyright: may you show a paper to an AI?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A paper that is free to read can still come with limits on what you do with it. Look at <code>SOURCES.md</code>, where the agent recorded each licence. Four of our six papers are under CC BY, which allows copying and sharing with credit. The IZA discussion paper is free to read, with no licence stated. The BMJ paper by Montesinos et al.&nbsp;is free to read for personal use only.</p>
+<p>Letting an agent read a paper means sending its text to the company that runs the model. Whether “personal use” covers that is unclear. That the model has probably seen the paper in its training doesn’t settle the question either.</p>
+<p>For your own work, check the licence before a paper goes into the folder. Open licences such as CC BY are the easy case. For papers you get through your library, the library’s licence decides, and some publishers now say something explicit about AI tools, so ask your librarian. When in doubt, work from what you may share: the abstract, your own notes, or an open version of the paper.</p>
+</div>
+</div>
 </section>
 <section id="task-3" class="level2">
 <h2 class="anchored" data-anchor-id="task-3"><span class="step-no">3</span> Make an extract of each paper</h2>
@@ -1230,7 +1245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>If you have a Word file whose look you like, such as your university template, put it in <code>docs/</code> and add: <em>“Use docs/my-template.docx for the styles.”</em> The agent copies its styles, not its text.</p>
 <p>Open <code>docs/memo.md</code> in Typora and read it. Does every claim carry a page? You will review it properly, on paper, in <a href="../friendly-agentic-ai-intro/assignment.html#assignment-1">Assignment 1</a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1239,7 +1254,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Right-click a Word file and open it with Notepad (on Windows). What you see is unreadable: a <code>.docx</code> is a packed bundle of files. Before the agent can work with it, it has to unpack and convert it, which costs time and loses some structure. A Markdown file reads the same in Notepad as in Typora. So we advise drafting and revising in Markdown with the agent, and converting to Word at the end. The idea comes from Simon Martin’s slides <a href="https://github.com/simonmartinecon/jumpstart-ai">Jump-starting AI agents</a>.</p>
 </div>
@@ -1248,12 +1263,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="debrief" class="level2">
 <h2 class="anchored" data-anchor-id="debrief">Debrief</h2>
-<p>Ten minutes, together. Four questions.</p>
+<p>Ten minutes, together. Five questions.</p>
 <ol type="1">
 <li><strong>Did all six downloads work?</strong> Did anyone’s agent save a web page as a PDF, and did it notice?</li>
 <li><strong>Did your two quotes check out?</strong> Was any “quote” a paraphrase, or on another page?</li>
 <li><strong>What did the agent say about Argentina?</strong> Did it say “not in the files”, or did it answer from memory?</li>
 <li><strong>How does your memo read?</strong> Is there a claim without a page?</li>
+<li><strong>Was it all right to let the agent read all six papers?</strong> One is for personal use only. What do the licences in your own field allow?</li>
 </ol>
 </section>
 <section id="troubleshooting" class="level2">
