@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f5a6506cdb386e369a0b1e894a300ff8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4235b52e4ea0fa6d513467d9d66ae0a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -855,6 +855,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>The size.</strong> A first run can be smaller: 8 to 10 pages, three to five charts and tables.</li>
 </ol>
 <p>Keep the stop after the design. The design is the decision that matters most, and it is yours.</p>
+<div id="no-latex" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>No LaTeX on your computer? Start with Word and PowerPoint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The demo made its paper and slides as PDFs with LaTeX, a typesetting program that turns a <code>.tex</code> file into a PDF. Most computers don’t have it, and you don’t need it to start. Add one line to your prompt:</p>
+<div class="prompt">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Write the paper and the slides in Markdown. At the end, convert the paper to Word and the slides to PowerPoint. Do not use LaTeX.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The agent may install a small Python tool for the conversion, in the project’s environment. You read and comment on the Word file as usual.</p>
+<p><strong>Later, if you want PDFs that look like a journal paper,</strong> let the agent set up LaTeX once. It is a larger install, and like Python in <a href="../friendly-agentic-ai-intro/setup.html#step-1-4">Step 1.4</a> it goes outside your project folder. Do it in <strong>Manual</strong> mode, and read each step before you allow it.</p>
+<div class="prompt">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Set up LaTeX on this computer so that you can turn .tex files into PDF.</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>Choose a small distribution that installs for my user account only, such as TinyTeX, and explain each step before you take it.</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>Then make a one-page test document and compile it to output/latex_test.pdf.</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>When a compile later fails because a LaTeX package is missing, install that package and try again.</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>Write what you installed, and where, in docs/SETUP-NOTES.md.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>It worked if <code>output/latex_test.pdf</code> opens. From then on the agent can write in LaTeX and compile the PDF itself. You only read the PDF.</p>
+</div>
+</div>
 <p><strong>Run it.</strong> Start in <strong>Plan</strong> mode and read the plan, as in Task 3 of Part 2. For the run itself, Manual mode means a click for every file. <strong>Accept edits</strong> or <strong>Auto</strong> fits better here (<a href="../friendly-agentic-ai-intro/first-steps.html#permissions">Part 2</a>), as long as the folder holds nothing confidential. Then watch the four things of <a href="../friendly-agentic-ai-intro/live-demo.html#what-should-you-watch-during-the-demo">Part 3</a>: the plan, the choices, the checks and the files.</p>
 <p>A long task uses up your usage limit faster than anything in Part 2. If the agent pauses at the limit, nothing is lost: the files are in the folder, and <code>status.md</code> says where the work stands. For the choice of model on long tasks, see <a href="../friendly-agentic-ai-intro/setup.html#which-model">Which model should you use?</a></p>
 <div class="check">
@@ -867,10 +893,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><span class="when later">When you have a free afternoon</span></p>
 <p>In Assignment 1 a fresh session reviewed the memo. For a project with data and code, the review goes further: the reviewer reruns everything from scratch. Start a new session and send:</p>
 <div class="prompt">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>You are reviewing work that someone else did in this folder.</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>Read AGENTS.md, DECISIONS.md and the scripts in code/.</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>Rerun all scripts from scratch, in order. Do the outputs match the ones already saved?</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>Then list anything that looks wrong, untested or undocumented, most serious first. Do not change any files.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>You are reviewing work that someone else did in this folder.</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>Read AGENTS.md, DECISIONS.md and the scripts in code/.</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>Rerun all scripts from scratch, in order. Do the outputs match the ones already saved?</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>Then list anything that looks wrong, untested or undocumented, most serious first. Do not change any files.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>This is what the <code>referee</code> skill does, in more steps. If you installed the skills, type <code>/referee</code> in the new session instead, and then <code>/ref-check</code> and <code>/paper-check</code>.</p>
 <p>Read the review as you would read a referee report: some points matter, some are noise. Take the serious ones back to the agent, one at a time, each in a new session.</p>
