@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4235b52e4ea0fa6d513467d9d66ae0a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f5a6506cdb386e369a0b1e894a300ff8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -712,7 +712,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="what-do-we-do-in-this-part" class="level2">
 <h2 class="anchored" data-anchor-id="what-do-we-do-in-this-part">What do we do in this part?</h2>
 <p>This part has two halves. First we explain four things: how a project with an agent works, how you stay in charge, the standing instructions in <code>AGENTS.md</code>, and skills. Then you do one small project, in five numbered tasks. For the class there are <a href="../friendly-agentic-ai-intro/slides/first-steps/index.html">slides</a>, with this page as the reference.</p>
-<p>The project’s question: <strong>do big events change when babies are born?</strong> Newspapers love the story of a baby boom nine months after a big match or a blackout. Researchers in sociology, demography, medicine and economics have checked it, and they don’t all agree. We prepared six papers on this question. The agent collects them, makes an extract of each, answers your questions about them, and writes a one-page memo. Afterwards, in <a href="../friendly-agentic-ai-intro/assignment.html#assignment-1">Assignment 1</a>, you review the memo the way you review a colleague’s draft, with comments on a PDF, and the agent revises it.</p>
+<p>The project’s question: <strong>do big events change when babies are born?</strong> Newspapers love the story of a baby boom nine months after a big match or a blackout. Researchers in sociology, demography, medicine and economics have checked it, and they don’t all agree. We prepared six papers on this question. Four are about sport, and one of them, a review, covers studies of the World Cup. In Part 3 the agent takes on a narrower version by itself: does the World Cup change the number of births? What you read here prepares you to judge its answer. The agent collects them, makes an extract of each, answers your questions about them, and writes a one-page memo. Afterwards, in <a href="../friendly-agentic-ai-intro/assignment.html#assignment-1">Assignment 1</a>, you review the memo the way you review a colleague’s draft, with comments on a PDF, and the agent revises it.</p>
 <div class="film">
 <iframe src="assets/first-steps-in-a-minute.html" title="First steps in about a minute: an animation of the project" loading="lazy" allowfullscreen=""></iframe>
 <p>The project in about a minute. No sound. <a href="assets/first-steps-in-a-minute.html" target="_blank">Open it full screen</a></p>
@@ -829,8 +829,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="permissions" class="level3">
 <h3 class="anchored" data-anchor-id="permissions">Permissions: who clicks</h3>
-<p>When the agent wants to change a file or run a command, you click <strong>Deny</strong>, <strong>Always allow</strong> or <strong>Allow once</strong> (behind the small arrow). Use <strong>Allow once</strong> in this course. <strong>Deny</strong> is always safe.</p>
-<p>Stay in <strong>Manual</strong> mode for the first week. After that, the choice is yours (<a href="../friendly-agentic-ai-intro/setup.html#step-1-3">Step 1.3</a>). <strong>Accept edits</strong> lets the agent change files in the project folder without asking. <strong>Auto</strong> works without routine questions, while a background check stops what it judges risky; many experienced users work in Auto most of the time. Go back to Manual when the work matters.</p>
+<p>In <strong>Manual</strong> mode, when the agent wants to change a file or run a command, you click <strong>Deny</strong>, <strong>Always allow</strong> or <strong>Allow once</strong> (behind the small arrow). <strong>Deny</strong> is always safe.</p>
+<p>Do Task 1 in Manual and click <strong>Allow once</strong> for each step. You see once how the agent works: it explains a step, asks, and waits. From Task 2 on, switch to <strong>Auto</strong> in the mode selector under the prompt box. Clicking through every step teaches you little after the first time. Auto works without routine questions, while a background check stops what it judges risky and tells you when it does. Many experienced users work in Auto most of the time. Go back to Manual when the work matters: confidential material, the only copy of a file, anything hard to undo (<a href="../friendly-agentic-ai-intro/setup.html#step-1-3">Step 1.3</a>).</p>
 </section>
 <section id="model-cost" class="level3">
 <h3 class="anchored" data-anchor-id="model-cost">Which model, and what it costs</h3>
@@ -910,63 +910,65 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Do the smallest thing that answers my request. Ask before adding extras.</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Work in small steps. Stop at natural break points and tell me what you did and what is left.</span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>If my request is unclear, ask one question rather than guessing.</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>When you finish, say what you did not do or could not check.</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep <span class="in">`status.md`</span> up to date: what is done, what is open, what comes next.</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  Update it at the end of each task. When I say "continue", read it first.</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## Safety with my files</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>When you finish, report in at most five lines: what you made, where it is, what you</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  did not do or could not check, and what I should check myself. Mention a mistake you</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  fixed along the way only if it changes what I should check.</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep <span class="in">`status.md`</span> up to date: what is done, what is open, what comes next.</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  Update it at the end of each task. When I say "continue", read it first.</span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Work only inside this project folder. If a step needs anything outside it, stop,</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  tell me what and why, and wait for my OK.</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never delete files. If something should go, move it to <span class="in">`_old/`</span> and tell me.</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never change anything in <span class="in">`data/raw/`</span>. Raw data stays as it arrived.</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never overwrite a Word, Excel or PDF file I gave you. Save your changes as a new</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  file with <span class="in">`_v2`</span> (or the next number) at the end of the name.</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Install Python packages only in this project's environment (<span class="in">`.venv`</span>, or where</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="in">`docs/SETUP-NOTES.md`</span> says it is). Ask before installing anything for the whole computer.</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Do not upload my files or data to any website or online service.</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data and numbers</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">## Safety with my files</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Work only inside this project folder. If a step needs anything outside it, stop,</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  tell me what and why, and wait for my OK.</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never delete files. If something should go, move it to <span class="in">`_old/`</span> and tell me.</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never change anything in <span class="in">`data/raw/`</span>. Raw data stays as it arrived.</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never overwrite a Word, Excel or PDF file I gave you. Save your changes as a new</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  file with <span class="in">`_v2`</span> (or the next number) at the end of the name.</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Install Python packages only in this project's environment (<span class="in">`.venv`</span>, or where</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="in">`docs/SETUP-NOTES.md`</span> says it is). Ask before installing anything for the whole computer.</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Do not upload my files or data to any website or online service.</span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never make up numbers, references, quotes or sources. If you cannot verify something, say so.</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>When you report a number, say where it comes from (which file, which script, which web page).</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Check your own results: count rows before and after each step, and compare a few</span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  values by hand with the source.</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Log analytical choices in <span class="in">`DECISIONS.md`</span> (see the <span class="in">`decision-log`</span> skill).</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Do every step that reads, changes or creates data in a script in <span class="in">`code/`</span>, never as a</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  one-off command. Start each script with a short comment in plain language: what it</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>  reads, what it does, and what it writes.</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="fu">## Sources and quotes</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data and numbers</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Never make up numbers, references, quotes or sources. If you cannot verify something, say so.</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>When you report a number, say where it comes from (which file, which script, which web page).</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Check your own results: count rows before and after each step, and compare a few</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  values by hand with the source.</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Log analytical choices in <span class="in">`DECISIONS.md`</span> (see the <span class="in">`decision-log`</span> skill).</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Do every step that reads, changes or creates data in a script in <span class="in">`code/`</span>, never as a</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>  one-off command. Start each script with a short comment in plain language: what it</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  reads, what it does, and what it writes.</span>
 <span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Work from the files in this folder, not from memory. If the answer is not in the</span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>  files, say "not in the files".</span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every quote must be word for word from a file in this folder, with the file name and page.</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every reference must be a file in this folder or have a DOI that opens.</span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="fu">## Folders and files</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## Sources and quotes</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Work from the files in this folder, not from memory. If the answer is not in the</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>  files, say "not in the files".</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every quote must be word for word from a file in this folder, with the file name and page.</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every reference must be a file in this folder or have a DOI that opens.</span>
 <span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/raw/`</span> original data, never edited</span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/clean/`</span> cleaned data, produced by code</span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`code/`</span> scripts, numbered in the order they run: <span class="in">`01_get_data.py`</span>, <span class="in">`02_clean.py`</span>, ...</span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`output/`</span> figures (PNG) and tables</span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`docs/readings/`</span> papers as PDFs, with their extracted text; never edit the PDFs</span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`docs/extracts/`</span> one Markdown summary per paper</span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`docs/`</span> notes, memos and drafts. Write new text in Markdown (<span class="in">`.md`</span>);</span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>  convert to Word only when I ask.</span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every result must be reproducible: running the scripts in order rebuilds all outputs.</span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="fu">## Writing</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="fu">## Folders and files</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/raw/`</span> original data, never edited</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/clean/`</span> cleaned data, produced by code</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`code/`</span> scripts, numbered in the order they run: <span class="in">`01_get_data.py`</span>, <span class="in">`02_clean.py`</span>, ...</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`output/`</span> figures (PNG) and tables</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`docs/readings/`</span> papers as PDFs, with their extracted text; never edit the PDFs</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`docs/extracts/`</span> one Markdown summary per paper</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`docs/`</span> notes, memos and drafts. Write new text in Markdown (<span class="in">`.md`</span>);</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>  convert to Word only when I ask.</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every result must be reproducible: running the scripts in order rebuilds all outputs.</span>
 <span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Plain, direct prose. Short sentences. No hype words (delve, crucial, landscape,</span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>  comprehensive, shed light on).</span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Say what the data shows, then the caveats. Talk about associations, not effects,</span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>  unless the design allows a causal reading.</span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="fu">## PDFs</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="fu">## Writing</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Plain, direct prose. Short sentences. No hype words (delve, crucial, landscape,</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>  comprehensive, shed light on).</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Say what the data shows, then the caveats. Talk about associations, not effects,</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>  unless the design allows a causal reading.</span>
 <span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>To read a PDF, first extract its text to a <span class="in">`.txt`</span> file, then work from the text</span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>  (see the <span class="in">`read-pdf`</span> skill).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## PDFs</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>To read a PDF, first extract its text to a <span class="in">`.txt`</span> file, then work from the text</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>  (see the <span class="in">`read-pdf`</span> skill).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>The read-pdf skill</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> read-pdf</span></span>
@@ -1076,7 +1078,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1 class="unnumbered half">Do: five tasks</h1>
 <section id="tasks" class="level2">
 <h2 class="anchored" data-anchor-id="tasks">The tasks</h2>
-<p>Five tasks, in order. Do them in one session, so the agent knows what it did in the earlier tasks. In class, Task 1 is done at home and Tasks 2 to 5 during playtime: reopen the session of Task 1 from the sidebar. If you get stuck, ask your agent first, then us.</p>
+<p>Five tasks, in order. Do them in one session, so the agent knows what it did in the earlier tasks. In class, Task 1 is done at home and Tasks 2 to 5 during playtime: reopen the session of Task 1 from the sidebar. Task 1 runs in <strong>Manual</strong> mode, the others in <strong>Auto</strong> (<a href="#permissions">why</a>). If you get stuck, ask your agent first, then us.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Long answers: read the end, then do the check
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The agent’s answers can run to pages. Some list the mistakes it made along the way and how it fixed them. You can’t check all that, and you don’t need to. Read the last few lines: what it made, and where. Then do the check in the <strong>It worked if</strong> box under the task. That check is the part that counts. If an answer is still too long, say so: <em>“Tell me in five lines what you made and what I should check.”</em></p>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1204,7 +1219,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>Then write docs/extracts/overview.md: one table, one row per paper.</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>Before you start, tell me how you will check your own extracts.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Read the plan. A good answer includes at least this: every quote is searched for, word for word, in the extracted text, and every page number is checked. If the plan doesn’t say so, ask for it. Then switch back to <strong>Manual</strong> and let it go ahead.</p>
+<p>Read the plan. A good answer includes at least this: every quote is searched for, word for word, in the extracted text, and every page number is checked. If the plan doesn’t say so, ask for it. Then switch back to <strong>Auto</strong> and let it go ahead.</p>
 <p>Then check it yourself. Open <code>docs/extracts/overview.md</code> in Typora.</p>
 <ol type="1">
 <li>Pick <strong>two papers</strong>. Open each PDF at the page given and search for the quoted sentence (<code>Ctrl+F</code>, or <code>Cmd+F</code> on a Mac). Is it there, word for word?</li>
@@ -1245,7 +1260,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>If you have a Word file whose look you like, such as your university template, put it in <code>docs/</code> and add: <em>“Use docs/my-template.docx for the styles.”</em> The agent copies its styles, not its text.</p>
 <p>Open <code>docs/memo.md</code> in Typora and read it. Does every claim carry a page? You will review it properly, on paper, in <a href="../friendly-agentic-ai-intro/assignment.html#assignment-1">Assignment 1</a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1254,7 +1269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Right-click a Word file and open it with Notepad (on Windows). What you see is unreadable: a <code>.docx</code> is a packed bundle of files. Before the agent can work with it, it has to unpack and convert it, which costs time and loses some structure. A Markdown file reads the same in Notepad as in Typora. So we advise drafting and revising in Markdown with the agent, and converting to Word at the end. The idea comes from Simon Martin’s slides <a href="https://github.com/simonmartinecon/jumpstart-ai">Jump-starting AI agents</a>.</p>
 </div>
@@ -1316,7 +1331,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="what-comes-next" class="level2">
 <h2 class="anchored" data-anchor-id="what-comes-next">What comes next?</h2>
-<p>So far we went step by step, one task at a time. In Part 3 we do the opposite: we give the agent a single prompt and watch it write a whole paper. Its question is close to yours from this part: does the World Cup change the number of births? The agent was told to ignore the literature. You have just read it, which makes you a well-prepared referee.</p>
+<p>So far we went step by step, one task at a time. In Part 3 we do the opposite: we give the agent a single prompt and watch it write a whole paper. Its question is a narrower version of yours: does the World Cup change the number of births? The agent was told to ignore the literature. You have read part of it: four of your six papers are about sport, and the review by Masukume and coauthors covers World Cup studies. That makes you a well-prepared referee.</p>
 <div class="next-part">
 <p><a href="../friendly-agentic-ai-intro/live-demo.html">Continue with Part 3: A Paper in 50 Minutes →</a></p>
 </div>

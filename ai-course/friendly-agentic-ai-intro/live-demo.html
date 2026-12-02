@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4235b52e4ea0fa6d513467d9d66ae0a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f5a6506cdb386e369a0b1e894a300ff8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -693,6 +693,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>In Part 2 we went step by step: one task, one check, then the next task. Here we do the opposite. We give the agent a single prompt, and it runs a whole project, from the question and the data to a short paper and a slide deck.</p>
 <p>The question is close to the one in Part 2: <strong>does the World Cup change the number of births?</strong> In Part 2 you read what researchers found about big events and births. The agent was told to ignore that literature and build its own design. So you come to its paper as a referee who has done the reading.</p>
 <p>We start the agent and, while it works, we look at the prompt: what it asks for, and what it leaves out. Your own part comes after the session, in <a href="../friendly-agentic-ai-intro/assignment.html#assignment-3">Assignments 3 and 4</a>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Want to run the prompt yourself?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You don’t have to: this part is a demo, and we share the folder it produces. If you want to try it anyway, don’t use <code>first-project</code>. There the agent reads your <code>AGENTS.md</code> and finds your six papers, so it is no longer a bare prompt. It may also ask whether the paper may cite them, since task 9 says to ignore existing work.</p>
+<ol type="1">
+<li>Make a new, empty folder in <code>ai-projects</code>, such as <code>world-cup</code>.</li>
+<li>Start a new session (<strong>+ New</strong>) and choose that folder.</li>
+<li>Switch to <strong>Auto</strong> mode and paste the prompt below.</li>
+</ol>
+<p>The run takes about an hour and can use up much of your usage limit, especially on Pro. The prompt asks for a PDF paper and PDF slides. These are usually made with LaTeX, a typesetting program that is probably not on your computer. The agent will ask to install it or offer another format, such as Word. Either is fine.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
