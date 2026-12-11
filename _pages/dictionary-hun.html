@@ -2,96 +2,339 @@
 permalink: /dictionary-hun
 layout: single
 classes: wide
-title: Full English-Hungarian Data Analysis Dictionary
+title: English–Hungarian Data Analysis Dictionary
 ---
 
 <style>
-#searchInput {
-  padding: 8px;
-  margin-bottom: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  width: 100%;
+#gda-dict {
+  --v0: #440154; --v1: #3b528b; --v2: #21918c; --v3: #5ec962; --v4: #fde725;
+  --ink: #1d1a2b; --muted: #5d5a6e; --line: #e6e3ee; --soft: #f7f6fb;
+  color: var(--ink);
+  font-size: 0.95rem;
 }
+#gda-dict * { box-sizing: border-box; }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+/* banner */
+#gda-dict .gd-hero {
+  position: relative;
+  border-radius: 14px;
+  padding: 1.6rem 1.8rem 1.4rem;
+  color: #fff;
+  background: linear-gradient(120deg, var(--v0) 0%, var(--v1) 38%, var(--v2) 68%, var(--v3) 92%, var(--v4) 110%);
+  overflow: hidden;
+  margin-bottom: 1.4rem;
 }
-
-table, th, td {
-  border: 1px solid #ddd;
+#gda-dict .gd-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(253,231,37,.28), transparent 45%);
+  pointer-events: none;
 }
-
-th, td {
-  padding: 8px;
-  text-align: left;
+#gda-dict .gd-hero h2 {
+  margin: 0 0 .3rem; padding: 0; border: 0;
+  font-size: 1.55rem; line-height: 1.2; color: #fff; font-weight: 700;
 }
-
-th {
-  background-color: #3a5e8c;
-  color: white;
+#gda-dict .gd-hero p { margin: 0 0 .9rem; max-width: 46rem; color: rgba(255,255,255,.92); font-size: .95rem; }
+#gda-dict .gd-hero a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.5); }
+#gda-dict .gd-stats { display: flex; flex-wrap: wrap; gap: .6rem; position: relative; z-index: 1; }
+#gda-dict .gd-stat {
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px; padding: .25rem .8rem; font-size: .85rem; backdrop-filter: blur(3px);
 }
+#gda-dict .gd-stat b { font-size: 1rem; margin-right: .2rem; }
 
-tr:nth-child(even) {background-color: #f2f2f2;}
+/* search */
+#gda-dict .gd-search { position: relative; margin-bottom: .9rem; }
+#gda-dict .gd-search svg { position: absolute; left: .95rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
+#gda-dict .gd-search input {
+  width: 100%; margin: 0;
+  padding: .85rem 2.8rem .85rem 2.8rem;
+  font-size: 1.05rem; color: var(--ink);
+  border: 2px solid var(--line); border-radius: 12px; background: #fff;
+  box-shadow: 0 1px 2px rgba(68,1,84,.06);
+  transition: border-color .15s, box-shadow .15s;
+}
+#gda-dict .gd-search input:focus { outline: none; border-color: var(--v2); box-shadow: 0 0 0 4px rgba(33,145,140,.15); }
+#gda-dict .gd-clear {
+  position: absolute; right: .7rem; top: 50%; transform: translateY(-50%);
+  border: 0; background: var(--soft); color: var(--muted); border-radius: 50%;
+  width: 1.7rem; height: 1.7rem; cursor: pointer; font-size: 1rem; line-height: 1; display: none;
+}
+#gda-dict .gd-clear.on { display: block; }
 
-tr:hover {background-color: #ddd;}
+/* filters */
+#gda-dict .gd-filters { background: var(--soft); border-radius: 12px; padding: .8rem 1rem; margin-bottom: 1rem; }
+#gda-dict .gd-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; }
+#gda-dict .gd-row + .gd-row { margin-top: .6rem; }
+#gda-dict .gd-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: .3rem; }
+#gda-dict .gd-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+#gda-dict .gd-seg button {
+  border: 0; background: transparent; padding: .3rem .85rem; font-size: .85rem; cursor: pointer; color: var(--ink);
+}
+#gda-dict .gd-seg button + button { border-left: 1px solid var(--line); }
+#gda-dict .gd-seg button.on { background: var(--v0); color: #fff; }
+#gda-dict .gd-part { display: inline-flex; align-items: center; gap: .25rem; margin-right: .6rem; }
+#gda-dict .gd-part span { font-size: .75rem; color: var(--muted); margin-right: .15rem; white-space: nowrap; }
+#gda-dict .gd-chip {
+  min-width: 2rem; height: 2rem; padding: 0 .4rem; border-radius: 8px; cursor: pointer;
+  font-size: .82rem; font-weight: 600; border: 2px solid transparent;
+  background: var(--c); color: var(--t); opacity: .38; transition: opacity .12s, transform .12s;
+}
+#gda-dict .gd-chip:hover { opacity: .8; transform: translateY(-1px); }
+#gda-dict .gd-chip.on { opacity: 1; border-color: rgba(0,0,0,.15); }
+#gda-dict .gd-filters.all .gd-chip { opacity: 1; }
+
+/* status line */
+#gda-dict .gd-status { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0 0 .5rem; font-size: .88rem; color: var(--muted); }
+#gda-dict .gd-link {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .25rem .8rem;
+  font-size: .82rem; cursor: pointer; color: var(--v1);
+}
+#gda-dict .gd-link:hover { border-color: var(--v2); }
+
+/* table */
+#gda-dict table {
+  display: table; width: 100%; margin: 0; border-collapse: separate; border-spacing: 0;
+  font-size: .95rem; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+#gda-dict thead th {
+  background: var(--v0); color: #fff; text-align: left; font-weight: 600;
+  padding: .7rem .9rem; border: 0; cursor: pointer; user-select: none; white-space: nowrap;
+}
+#gda-dict thead th:last-child { cursor: default; width: 1%; }
+#gda-dict thead th .arr { opacity: .45; font-size: .75rem; margin-left: .3rem; }
+#gda-dict thead th.sorted .arr { opacity: 1; color: var(--v4); }
+#gda-dict tbody td { padding: .6rem .9rem; border: 0; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+#gda-dict tbody tr:nth-child(even) td { background: #fbfafd; }
+#gda-dict tbody tr:hover td { background: #eef7f6; }
+#gda-dict td.en { font-weight: 500; }
+#gda-dict td.ch { white-space: nowrap; }
+#gda-dict .gd-badge {
+  display: inline-block; min-width: 1.75rem; text-align: center; margin: 0 .15rem .15rem 0;
+  padding: .1rem .35rem; border-radius: 6px; font-size: .78rem; font-weight: 600;
+  background: var(--c); color: var(--t); text-decoration: none;
+}
+#gda-dict .gd-badge:hover { filter: brightness(1.12); }
+#gda-dict mark { background: rgba(253,231,37,.7); color: inherit; padding: 0 .05em; border-radius: 3px; }
+#gda-dict .gd-empty { padding: 2rem; text-align: center; color: var(--muted); }
+#gda-dict .gd-more { display: block; margin: 1rem auto 0; }
+
+#gda-dict .gd-credits { margin-top: 1.8rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+#gda-dict .gd-credits p { margin: 0 0 .6rem; }
+
+@media (max-width: 640px) {
+  #gda-dict .gd-hero { padding: 1.2rem; }
+  #gda-dict thead { display: none; }
+  #gda-dict table, #gda-dict tbody, #gda-dict tr, #gda-dict td { display: block; width: 100%; }
+  #gda-dict tbody tr { border-top: 1px solid var(--line); padding: .5rem .2rem; }
+  #gda-dict tbody td { border: 0; padding: .15rem .6rem; background: transparent !important; }
+  #gda-dict td.hu { color: var(--v1); }
+}
 </style>
 
-<div style="margin-bottom: 20px;">
-  <p>This is an English-Hungarian dictionary for key terms in the Békés-Kézdi: 
-     <a href="https://gabors-data-analysis.com/">Data Analysis for Business, Economics, and Policy</a> textbook.</p>
-</div>
+<div id="gda-dict">
 
+  <div class="gd-hero">
+    <h2>Angol–magyar adatelemzési szakszótár</h2>
+    <p>Key terms from the Békés–Kézdi textbook
+      <a href="https://gabors-data-analysis.com/">Data Analysis for Business, Economics, and Policy</a>
+      and its Hungarian edition, <em>Adatelemzés üzleti, közgazdasági és szakpolitikai döntésekhez</em>.</p>
+    <div class="gd-stats">
+      <div class="gd-stat"><b id="gd-n-terms">…</b>terms</div>
+      <div class="gd-stat"><b>24</b>chapters</div>
+      <div class="gd-stat"><b>2</b>volumes</div>
+    </div>
+  </div>
 
-<div>
-  <input type="text" id="searchInput" placeholder="Search..." />
-  <table id="dictionaryTable">
+  <div class="gd-search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="gd-q" placeholder="Search in English or Hungarian, accents optional" autocomplete="off" />
+    <button class="gd-clear" id="gd-clear" title="Clear">×</button>
+  </div>
+
+  <div class="gd-filters all" id="gd-filters">
+    <div class="gd-row">
+      <span class="gd-label">Volume</span>
+      <div class="gd-seg" id="gd-vol">
+        <button data-vol="all" class="on">All</button>
+        <button data-vol="1">I. kötet · ch 1–12</button>
+        <button data-vol="2">II. kötet · ch 13–24</button>
+      </div>
+    </div>
+    <div class="gd-row" id="gd-chips"></div>
+  </div>
+
+  <div class="gd-status">
+    <span id="gd-count">Loading…</span>
+    <button class="gd-link" id="gd-share" title="Copy a link to this search">🔗 Copy link to this search</button>
+  </div>
+
+  <table id="gd-table">
     <thead>
       <tr>
-        <th>English</th>
-        <th>Hungarian</th>
+        <th data-sort="en">English<span class="arr">▲</span></th>
+        <th data-sort="hu">Magyar<span class="arr">▲</span></th>
         <th>Chapter</th>
       </tr>
     </thead>
-    <tbody>
-      <!-- Table rows will be inserted here by JavaScript -->
-    </tbody>
+    <tbody></tbody>
   </table>
-</div>
+  <button class="gd-link gd-more" id="gd-more" hidden>Show all</button>
 
-<div style="margin-top: 20px;">
-  <p>Created as part of the textbook translation project (chapters 01-12). Translator: Sarolta Rózsás, Academic Reviewer: Anna Bárdits, 
-     Council of Advisors: Ágnes Szabó-Morvai (chair), Ádám Reiff, Daniel Horn, János Kiss-Hubert, István Boza, Anikó Biró, and many fellows 
-     of the <a href="https://www.mktudegy.hu/">Hungarian Economics Society</a>. Comments in DM.</p>
-  <p>Email: <a href="mailto:gabors.da.contact@gmail.com">gabors.da.contact@gmail.com</a></p>
+  <div class="gd-credits">
+    <p>Created as part of the textbook translation project. Chapters 1–12 (Volume I): Translator: Sarolta Rózsás, Academic Reviewer: Anna Bárdits,
+      Council of Advisors: Ágnes Szabó-Morvai (chair), Ádám Reiff, Daniel Horn, János Kiss-Hubert, István Boza, Anikó Biró, and many fellows
+      of the <a href="https://www.mktudegy.hu/">Hungarian Economics Society</a>. Chapters 13–24 (Volume II) were added in December 2026.</p>
+    <p>Spotted a better translation? Email: <a href="mailto:gabors.da.contact@gmail.com">gabors.da.contact@gmail.com</a></p>
+  </div>
 </div>
-
 
 <script>
-document.getElementById('searchInput').addEventListener('keyup', function(event) {
-  searchFunction(event.target.value.toLowerCase());
-});
+(function () {
+  var VIRIDIS = ['#440154','#471164','#482071','#472e7c','#443b84','#3f4889','#3a548c','#34608d','#2f6c8e','#2a768e','#26818e','#228b8d',
+                 '#1f958b','#1fa088','#24aa83','#2fb47c','#42be71','#58c765','#70cf57','#8bd646','#a8db34','#c5e021','#e2e418','#fde725'];
+  var PARTS = [['I', 'Data exploration', 1, 6], ['II', 'Regression', 7, 12], ['III', 'Prediction', 13, 18], ['IV', 'Causal analysis', 19, 24]];
+  var CH_URL = '/chapters/#chapter-';
+  var CH_SLUG = {};
+  var PAGE = 200;
 
-function searchFunction(searchValue) {
-    fetch('https://gabors-data-analysis.com/assets/dictionary.json')
-    .then(response => response.json())
-    .then(data => {
-      var tbody = document.getElementById('dictionaryTable').getElementsByTagName('tbody')[0];
-      tbody.innerHTML = ''; // Clear existing rows
+  function col(ch) { return VIRIDIS[ch - 1]; }
+  function txt(ch) { return ch >= 16 ? '#1d1a2b' : '#ffffff'; }
 
-      data.forEach(entry => {
-        if (entry.English.toLowerCase().includes(searchValue) || entry.Hungarian.toLowerCase().includes(searchValue)) {
-          var row = tbody.insertRow();
-          row.insertCell(0).innerHTML = entry.English;
-          row.insertCell(1).innerHTML = entry.Hungarian;
-          row.insertCell(2).innerHTML = entry.Chapter;
-        }
+  // accent-insensitive folding, one output char per input char so highlight offsets line up
+  function foldChar(c) { var f = c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); return f ? f[0] : c; }
+  function fold(s) { return Array.from(s).map(foldChar).join(''); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function highlight(s, f, toks) {
+    if (!toks.length) return esc(s);
+    var chars = Array.from(s), mark = new Array(chars.length).fill(false);
+    toks.forEach(function (t) {
+      var i = f.indexOf(t);
+      while (i > -1) { for (var k = i; k < i + t.length; k++) mark[k] = true; i = f.indexOf(t, i + 1); }
+    });
+    var out = '', open = false;
+    chars.forEach(function (c, k) {
+      if (mark[k] && !open) { out += '<mark>'; open = true; }
+      if (!mark[k] && open) { out += '</mark>'; open = false; }
+      out += esc(c);
+    });
+    return out + (open ? '</mark>' : '');
+  }
+
+  var data = [], state = { q: '', chs: new Set(), sort: 'en', limit: PAGE };
+  var $ = function (id) { return document.getElementById(id); };
+  var tbody = document.querySelector('#gd-table tbody');
+
+  // chapter chips, grouped by part
+  var chipsHtml = '<span class="gd-label">Chapter</span>';
+  PARTS.forEach(function (p) {
+    chipsHtml += '<span class="gd-part"><span>' + p[0] + '</span>';
+    for (var c = p[2]; c <= p[3]; c++) {
+      chipsHtml += '<button class="gd-chip" data-ch="' + c + '" title="Part ' + p[0] + ': ' + p[1] + ' · chapter ' + c +
+        '" style="--c:' + col(c) + ';--t:' + txt(c) + '">' + c + '</button>';
+    }
+    chipsHtml += '</span>';
+  });
+  $('gd-chips').innerHTML = chipsHtml;
+
+  function readUrl() {
+    var u = new URLSearchParams(location.search);
+    state.q = u.get('q') || '';
+    state.chs = new Set((u.get('ch') || '').split(',').map(Number).filter(function (n) { return n >= 1 && n <= 24; }));
+    state.sort = u.get('sort') === 'hu' ? 'hu' : 'en';
+    $('gd-q').value = state.q;
+  }
+  function writeUrl() {
+    var u = new URLSearchParams();
+    if (state.q) u.set('q', state.q);
+    if (state.chs.size) u.set('ch', Array.from(state.chs).sort(function (a, b) { return a - b; }).join(','));
+    if (state.sort === 'hu') u.set('sort', 'hu');
+    var s = u.toString().replace(/%2C/g, ',');
+    history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+  }
+
+  function syncControls() {
+    document.querySelectorAll('#gd-chips .gd-chip').forEach(function (b) { b.classList.toggle('on', state.chs.has(+b.dataset.ch)); });
+    $('gd-filters').classList.toggle('all', state.chs.size === 0);
+    var v = 'none', ch = Array.from(state.chs);
+    if (!ch.length) v = 'all';
+    else if (ch.length === 12 && ch.every(function (c) { return c <= 12; })) v = '1';
+    else if (ch.length === 12 && ch.every(function (c) { return c >= 13; })) v = '2';
+    document.querySelectorAll('#gd-vol button').forEach(function (b) { b.classList.toggle('on', b.dataset.vol === v); });
+    document.querySelectorAll('#gd-table th[data-sort]').forEach(function (th) { th.classList.toggle('sorted', th.dataset.sort === state.sort); });
+    $('gd-clear').classList.toggle('on', !!state.q);
+  }
+
+  function render() {
+    var toks = fold(state.q.trim()).split(/\s+/).filter(Boolean);
+    var rows = data.filter(function (e) {
+      if (state.chs.size && !e.chs.some(function (c) { return state.chs.has(c); })) return false;
+      return toks.every(function (t) { return e.fen.indexOf(t) > -1 || e.fhu.indexOf(t) > -1; });
+    });
+    var key = state.sort;
+    rows.sort(function (a, b) { return a[key].localeCompare(b[key], key === 'hu' ? 'hu' : 'en', { sensitivity: 'base' }); });
+
+    var shown = rows.slice(0, state.limit);
+    tbody.innerHTML = shown.map(function (e) {
+      var badges = e.chs.map(function (c) {
+        return '<a class="gd-badge" style="--c:' + col(c) + ';--t:' + txt(c) + '" href="' + (CH_SLUG[c] || CH_URL) +
+          '" title="Chapter ' + c + '">' + c + '</a>';
+      }).join('');
+      return '<tr><td class="en">' + highlight(e.en, e.fen, toks) + '</td><td class="hu">' + highlight(e.hu, e.fhu, toks) +
+        '</td><td class="ch">' + badges + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" class="gd-empty">No match. Try fewer letters, or clear the chapter filter.</td></tr>';
+
+    $('gd-count').textContent = rows.length === data.length
+      ? 'Showing all ' + data.length + ' terms'
+      : rows.length + ' of ' + data.length + ' terms';
+    $('gd-more').hidden = rows.length <= state.limit;
+    $('gd-more').textContent = 'Show all ' + rows.length;
+    syncControls();
+  }
+
+  function update() { state.limit = PAGE; writeUrl(); render(); }
+
+  // events
+  var timer;
+  $('gd-q').addEventListener('input', function (ev) { clearTimeout(timer); timer = setTimeout(function () { state.q = ev.target.value; update(); }, 120); });
+  $('gd-clear').addEventListener('click', function () { $('gd-q').value = ''; state.q = ''; update(); $('gd-q').focus(); });
+  $('gd-chips').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.gd-chip'); if (!b) return;
+    var c = +b.dataset.ch; state.chs.has(c) ? state.chs.delete(c) : state.chs.add(c); update();
+  });
+  $('gd-vol').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var v = b.dataset.vol; state.chs = new Set();
+    if (v !== 'all') for (var c = v === '1' ? 1 : 13, e = c + 11; c <= e; c++) state.chs.add(c);
+    update();
+  });
+  document.querySelectorAll('#gd-table th[data-sort]').forEach(function (th) {
+    th.addEventListener('click', function () { state.sort = th.dataset.sort; update(); });
+  });
+  $('gd-more').addEventListener('click', function () { state.limit = Infinity; render(); });
+  $('gd-share').addEventListener('click', function () {
+    var b = this;
+    navigator.clipboard.writeText(location.href).then(function () {
+      b.textContent = '✓ Link copied'; setTimeout(function () { b.textContent = '🔗 Copy link to this search'; }, 1600);
+    });
+  });
+
+  // load once; merge rows that repeat the same English–Hungarian pair across chapters
+  fetch('/assets/dictionary.json')
+    .then(function (r) { return r.json(); })
+    .then(function (raw) {
+      var byKey = {};
+      raw.forEach(function (r) {
+        var en = String(r.English).trim(), hu = String(r.Hungarian).trim(), ch = +r.Chapter;
+        if (r.ChapterLink) CH_SLUG[ch] = r.ChapterLink;
+        var k = en.toLowerCase() + '|' + hu.toLowerCase();
+        if (!byKey[k]) { byKey[k] = { en: en, hu: hu, fen: fold(en), fhu: fold(hu), chs: [] }; data.push(byKey[k]); }
+        if (byKey[k].chs.indexOf(ch) < 0) byKey[k].chs.push(ch);
       });
+      data.forEach(function (e) { e.chs.sort(function (a, b) { return a - b; }); });
+      $('gd-n-terms').textContent = data.length;
+      readUrl(); render();
     })
-    .catch(error => console.error('Error:', error));
-}
-
-// Initial load
-searchFunction('');
+    .catch(function (err) { $('gd-count').textContent = 'Could not load the dictionary.'; console.error(err); });
+})();
 </script>
